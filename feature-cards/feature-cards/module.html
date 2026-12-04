@@ -1,0 +1,125 @@
+
+{% set columns = module.columns|default(3) %}
+{% set heading_tag = module.heading_tag|default("h2") %}
+{% set alignment = module.alignment|default("left") %}
+{% set card_style = module.card_style|default("shadow") %}
+
+<section class="feature-cards-section">
+
+  <div class="feature-cards-container">
+
+    {% if module.eyebrow or module.heading or module.intro %}
+    <div class="feature-cards-header text-{{ alignment }}">
+
+      {% if module.eyebrow %}
+      <p class="feature-cards-eyebrow">
+        {{ module.eyebrow|escape }}
+      </p>
+      {% endif %}
+
+      {% if module.heading %}
+      {% if heading_tag == "h3" %}
+      <h3 class="feature-cards-heading">
+        {{ module.heading|escape }}
+      </h3>
+      {% else %}
+      <h2 class="feature-cards-heading">
+        {{ module.heading|escape }}
+      </h2>
+      {% endif %}
+      {% endif %}
+
+      {% if module.intro %}
+      <div class="feature-cards-intro">
+        {{ module.intro }}
+      </div>
+      {% endif %}
+
+    </div>
+    {% endif %}
+
+    <div class="feature-cards-grid columns-{{ columns }}">
+
+      {% for card in module.cards %}
+
+      <article class="feature-card card-{{ card_style }}">
+
+        {% if card.image.src %}
+        {% set image_style = module.image_style|default("full") %}
+
+        <div class="feature-card-image image-{{ image_style }}">
+
+          <img
+               src="{{ resize_image_url(card.image.src, 800) }}"
+               alt="{{ card.image_alt|default(card.image.alt)|escape }}"
+               loading="lazy"
+               width="{{ card.image.width }}"
+               height="{{ card.image.height }}"
+               >
+
+        </div>
+        {% endif %}
+
+        <div class="feature-card-content">
+
+          {% if card.title %}
+          <h3 class="feature-card-title">
+            {{ card.title|escape }}
+          </h3>
+          {% endif %}
+
+          {% if card.description %}
+          <p class="feature-card-description">
+            {{ card.description|escape }}
+          </p>
+          {% endif %}
+
+          {% if card.button_link.url.href and card.button_text %}
+
+          <a
+             class="feature-card-button"
+             href="{{ card.button_link.url.href|escape_url }}"
+             {% if card.button_link.open_in_new_tab %}
+             target="_blank"
+             {% endif %}
+             {% if card.button_link.rel %}
+             rel="{{ card.button_link.rel|escape_attr }}"
+             {% endif %}
+             >
+            {{ card.button_text|escape }}
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+
+          {% endif %}
+
+        </div>
+
+      </article>
+
+      {% endfor %}
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+{% require_css %}
+<style>
+  {% scope_css %}
+  .feature-cards-section {
+    background-color: {{ module.style.background_color.color|default('transparent') }};
+  }
+  .feature-cards-section{
+    {{ module.style.desktop_spacing.css }}
+  }
+  @media (max-width: 991px) {
+      .feature-cards-section{
+    {{ module.style.tablet_spacing.css }}
+    }
+  }
+  {% end_scope_css %}
+</style>
+{% end_require_css %}
