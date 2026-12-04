@@ -130,8 +130,6 @@
 
 .feature-card-button {
   display: inline-flex;
-  align-items: center;
-  gap: 8px;
   margin-top: auto;
   color: var(--color-primary, #2563eb);
   font-weight: 400;
